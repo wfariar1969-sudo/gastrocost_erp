@@ -1,0 +1,6 @@
+.env
+/vendor/
+/public/uploads/recetas/*
+!/public/uploads/recetas/.gitkeep
+.DS_Store
+Thumbs.db
