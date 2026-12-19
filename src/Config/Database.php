@@ -15,9 +15,7 @@ final class Database
 {
     private static ?PDO $instance = null;
 
-    private function __construct()
-    {
-    }
+    private function __construct() {}
 
     /**
      * Retorna la instancia única de PDO configurada para PostgreSQL en UTF-8 y SSL.
