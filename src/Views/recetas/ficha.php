@@ -4,6 +4,7 @@ $pageTitle = 'Ficha de Cocina: ' . ($ficha['nombre'] ?? 'Receta');
 $tasaActiva = $tasaActiva ?? ['fuente' => 'BCV', 'valor_bs' => 50];
 require dirname(__DIR__) . '/layout/header.php';
 $imgUrl = $storageService->getPublicUrl($ficha['imagen_path'] ?? null, $ficha['storage_driver'] ?? null);
+$placeholderUrl = $storageService->getPlaceholderUrl();
 ?>
 
 <div class="d-flex justify-content-between align-items-center mb-4 no-print">
@@ -33,7 +34,11 @@ $imgUrl = $storageService->getPublicUrl($ficha['imagen_path'] ?? null, $ficha['s
             </p>
         </div>
         <div class="col-md-4 text-md-end mt-3 mt-md-0">
-            <img src="<?= htmlspecialchars($imgUrl) ?>" alt="Foto" class="rounded" style="max-height: 110px; object-fit: cover;">
+            <img src="<?= htmlspecialchars($imgUrl) ?>"
+                 alt="Foto"
+                 class="rounded"
+                 style="width: 100%; max-width: 180px; height: 110px; object-fit: cover; background-color: #e9ecef;"
+                 onerror="this.onerror=null; this.src='<?= htmlspecialchars($placeholderUrl) ?>';">
         </div>
     </div>
 

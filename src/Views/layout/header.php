@@ -14,7 +14,29 @@ $rutaActual = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
     <style>
         body { background-color: #f8f9fa; }
         .navbar-brand { font-weight: 700; letter-spacing: 0.3px; }
-        .card-receta img { height: 190px; object-fit: cover; }
+        .card-receta-media {
+            height: 190px;
+            overflow: hidden;
+            background-color: #e9ecef;
+        }
+        .card-receta-media img,
+        .card-receta img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+        .card-catalogo-media {
+            height: 170px;
+            overflow: hidden;
+            background-color: #e9ecef;
+        }
+        .card-catalogo-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
         .badge-reposteria { background-color: #d63384; }
         .badge-navidena { background-color: #198754; }
         .badge-subreceta { background-color: #6f42c1; }

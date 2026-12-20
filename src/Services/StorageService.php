@@ -13,6 +13,7 @@ final class StorageService
 {
     private string $driver;
     private string $localUploadDir;
+    private string $baseUrl;
 
     /** @var array<string, string> */
     private array $allowedMimes = [
@@ -21,8 +22,9 @@ final class StorageService
         'image/webp' => 'webp',
     ];
 
-    public function __construct()
+    public function __construct(string $baseUrl = '')
     {
+        $this->baseUrl = rtrim($baseUrl, '/');
         $configuredDriver = strtolower((string) ($_ENV['STORAGE_DRIVER'] ?? getenv('STORAGE_DRIVER') ?: ''));
 
         if ($this->isProduction()) {
@@ -79,7 +81,7 @@ final class StorageService
     public function getPublicUrl(?string $path, ?string $driver = null): string
     {
         if (empty($path)) {
-            return '/assets/img/placeholder-receta.png';
+            return $this->getPlaceholderUrl();
         }
 
         if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
@@ -92,12 +94,20 @@ final class StorageService
             $supabaseUrl = rtrim($_ENV['SUPABASE_URL'] ?? getenv('SUPABASE_URL') ?: '', '/');
             $bucket      = $_ENV['SUPABASE_BUCKET'] ?? getenv('SUPABASE_BUCKET') ?: 'recetas-fotos';
             if ($supabaseUrl === '') {
-                return '/assets/img/placeholder-receta.png';
+                return $this->getPlaceholderUrl();
             }
             return "{$supabaseUrl}/storage/v1/object/public/{$bucket}/" . ltrim($path, '/');
         }
 
-        return '/uploads/recetas/' . ltrim($path, '/');
+        return $this->baseUrl . '/uploads/recetas/' . ltrim($path, '/');
+    }
+
+    /**
+     * Devuelve la URL pública de la imagen de respaldo (placeholder).
+     */
+    public function getPlaceholderUrl(): string
+    {
+        return $this->baseUrl . '/assets/img/placeholder-receta.png';
     }
 
     /**

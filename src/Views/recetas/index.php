@@ -29,11 +29,15 @@ require dirname(__DIR__) . '/layout/header.php';
             default      => 'badge-subreceta',
         };
         $imgUrl = $storageService->getPublicUrl($r['imagen_path'] ?? null, $r['storage_driver'] ?? null);
+        $placeholderUrl = $storageService->getPlaceholderUrl();
         ?>
         <div class="col-12 col-md-6 col-xl-4">
             <div class="card h-100 shadow-sm border-0 card-receta">
-                <div class="position-relative">
-                    <img src="<?= htmlspecialchars($imgUrl) ?>" class="card-img-top" alt="<?= htmlspecialchars($r['nombre']) ?>">
+                <div class="position-relative card-receta-media">
+                    <img src="<?= htmlspecialchars($imgUrl) ?>"
+                         class="card-img-top"
+                         alt="<?= htmlspecialchars($r['nombre']) ?>"
+                         onerror="this.onerror=null; this.src='<?= htmlspecialchars($placeholderUrl) ?>';">
                     <span class="badge <?= $badgeClass ?> position-absolute top-0 start-0 m-2">
                         <?= htmlspecialchars($r['categoria_nombre']) ?>
                     </span>

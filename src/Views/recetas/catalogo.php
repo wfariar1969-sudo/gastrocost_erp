@@ -20,10 +20,18 @@ require dirname(__DIR__) . '/layout/header.php';
 
 <div class="row g-3">
     <?php foreach ($productos as $p): ?>
-        <?php $imgUrl = $storageService->getPublicUrl($p['imagen_path'] ?? null, $p['storage_driver'] ?? null); ?>
+        <?php
+        $imgUrl = $storageService->getPublicUrl($p['imagen_path'] ?? null, $p['storage_driver'] ?? null);
+        $placeholderUrl = $storageService->getPlaceholderUrl();
+        ?>
         <div class="col-md-6 col-lg-4">
             <div class="card h-100 shadow-sm border-0">
-                <img src="<?= htmlspecialchars($imgUrl) ?>" class="card-img-top" style="height: 170px; object-fit: cover;" alt="<?= htmlspecialchars($p['nombre']) ?>">
+                <div class="card-catalogo-media">
+                    <img src="<?= htmlspecialchars($imgUrl) ?>"
+                         class="card-img-top"
+                         alt="<?= htmlspecialchars($p['nombre']) ?>"
+                         onerror="this.onerror=null; this.src='<?= htmlspecialchars($placeholderUrl) ?>';">
+                </div>
                 <div class="card-body">
                     <span class="badge bg-secondary mb-1"><?= htmlspecialchars($p['categoria_nombre']) ?></span>
                     <h5 class="fw-bold mb-1"><?= htmlspecialchars($p['nombre']) ?></h5>

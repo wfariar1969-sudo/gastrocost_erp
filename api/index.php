@@ -49,11 +49,39 @@ if ($uri !== '/') {
 
 $baseUrl = $scriptDir;
 
+// Servir archivos estáticos de public/ si el servidor web o rewrite redirige aquí
+if ($method === 'GET' && (str_starts_with($uri, '/assets/') || str_starts_with($uri, '/uploads/'))) {
+    $publicDir  = realpath(dirname(__DIR__) . '/public');
+    $targetFile = $publicDir !== false ? realpath($publicDir . $uri) : false;
+
+    if ($publicDir !== false && $targetFile !== false && str_starts_with($targetFile, $publicDir) && is_file($targetFile)) {
+        $ext = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
+        $mimeTypes = [
+            'png'  => 'image/png',
+            'jpg'  => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'webp' => 'image/webp',
+            'gif'  => 'image/gif',
+            'svg'  => 'image/svg+xml',
+            'css'  => 'text/css; charset=utf-8',
+            'js'   => 'application/javascript; charset=utf-8',
+        ];
+        header('Content-Type: ' . ($mimeTypes[$ext] ?? 'application/octet-stream'));
+        header('Content-Length: ' . (string) filesize($targetFile));
+        header('Cache-Control: public, max-age=86400');
+        readfile($targetFile);
+        exit;
+    }
+
+    http_response_code(404);
+    exit;
+}
+
 try {
     switch (true) {
         case $uri === '/' || $uri === '/recetas':
             $recetaModel    = new RecetaModel();
-            $storageService = new StorageService();
+            $storageService = new StorageService($baseUrl);
             $tasaActiva     = $recetaModel->obtenerTasaActiva();
             $recetas        = $recetaModel->listarConCostos();
             require dirname(__DIR__) . '/src/Views/recetas/index.php';
@@ -106,7 +134,7 @@ try {
 
         case $uri === '/recetas/ficha' && $method === 'GET':
             $recetaModel    = new RecetaModel();
-            $storageService = new StorageService();
+            $storageService = new StorageService($baseUrl);
             $tasaActiva     = $recetaModel->obtenerTasaActiva();
             $ficha          = $recetaModel->obtenerFichaTecnica((int) ($_GET['id'] ?? 0));
             if (!$ficha) {
@@ -118,7 +146,7 @@ try {
 
         case $uri === '/catalogo' && $method === 'GET':
             $recetaModel    = new RecetaModel();
-            $storageService = new StorageService();
+            $storageService = new StorageService($baseUrl);
             $tasaActiva     = $recetaModel->obtenerTasaActiva();
             $productos      = array_filter($recetaModel->listarConCostos(), fn(array $r): bool => empty($r['es_subreceta']));
             require dirname(__DIR__) . '/src/Views/recetas/catalogo.php';
