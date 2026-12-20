@@ -140,6 +140,7 @@ final class RecetaModel
             $receta['costo_materia_prima_usd'] = $calculo['costo_materia_prima_usd'];
             $receta['costo_cif_usd']           = $calculo['costo_cif_usd'];
             $receta['costo_total_usd']         = $calculo['costo_total_usd'];
+            $receta['costo_total_bs']          = round($calculo['costo_total_usd'] * $tasa, 2);
             $receta['costo_kilo_usd']          = $calculo['costo_kilo_usd'];
             $receta['costo_porcion_usd']       = $calculo['costo_porcion_usd'];
             $receta['precio_kilo_usd']         = $calculo['precio_kilo_usd'];

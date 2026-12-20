@@ -47,8 +47,18 @@ require dirname(__DIR__) . '/layout/header.php';
                                 <td><?= htmlspecialchars($p['resumen_items']) ?></td>
                                 <td><?= date('d/m/Y H:i', strtotime((string) $p['fecha_entrega'])) ?></td>
                                 <td class="text-end">
-                                    <div>Total: <strong>$<?= number_format((float) $p['total_usd'], 2) ?></strong></div>
-                                    <div class="text-success">Abono: $<?= number_format((float) $p['abonado_usd'], 2) ?></div>
+                                    <div>
+                                        Total: <strong>$<?= number_format((float) $p['total_usd'], 2) ?></strong>
+                                        <span class="text-muted ms-1" data-usd="<?= number_format((float) $p['total_usd'], 2, '.', '') ?>">
+                                            Bs. <?= number_format((float) $p['total_usd'] * $tasaValor, 2, ',', '.') ?>
+                                        </span>
+                                    </div>
+                                    <div class="text-success">
+                                        Abono: $<?= number_format((float) $p['abonado_usd'], 2) ?>
+                                        <span class="text-muted ms-1" data-usd="<?= number_format((float) $p['abonado_usd'], 2, '.', '') ?>">
+                                            Bs. <?= number_format((float) $p['abonado_usd'] * $tasaValor, 2, ',', '.') ?>
+                                        </span>
+                                    </div>
                                     <div class="text-danger fw-bold">
                                         Saldo: $<?= number_format((float) $p['saldo_usd'], 2) ?>
                                         <span class="d-block text-muted fw-normal" data-usd="<?= number_format((float) $p['saldo_usd'], 2, '.', '') ?>">
@@ -110,7 +120,12 @@ require dirname(__DIR__) . '/layout/header.php';
                                         <td><?= htmlspecialchars($ins['nombre']) ?></td>
                                         <td class="text-end"><?= number_format((float) $ins['requerido'], 1) ?> <?= htmlspecialchars($ins['unidad_abrev']) ?></td>
                                         <td class="text-end fw-bold"><?= number_format((float) $ins['faltante'], 1) ?> <?= htmlspecialchars($ins['unidad_abrev']) ?></td>
-                                        <td class="text-end">$<?= number_format((float) $ins['costo_faltante_usd'], 2) ?></td>
+                                        <td class="text-end">
+                                            <div>$<?= number_format((float) $ins['costo_faltante_usd'], 2) ?></div>
+                                            <small class="text-muted" data-usd="<?= number_format((float) $ins['costo_faltante_usd'], 2, '.', '') ?>">
+                                                Bs. <?= number_format((float) $ins['costo_faltante_usd'] * $tasaValor, 2, ',', '.') ?>
+                                            </small>
+                                        </td>
                                     </tr>
                                 <?php endforeach; ?>
                             <?php endif; ?>

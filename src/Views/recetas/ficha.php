@@ -1,7 +1,7 @@
 <?php
 // Ficha técnica operativa de cocina (sin precios ni costos)
 $pageTitle = 'Ficha de Cocina: ' . ($ficha['nombre'] ?? 'Receta');
-$tasaActiva = ['fuente' => 'BCV', 'valor_bs' => 50];
+$tasaActiva = $tasaActiva ?? ['fuente' => 'BCV', 'valor_bs' => 50];
 require dirname(__DIR__) . '/layout/header.php';
 $imgUrl = $storageService->getPublicUrl($ficha['imagen_path'] ?? null, $ficha['storage_driver'] ?? null);
 ?>

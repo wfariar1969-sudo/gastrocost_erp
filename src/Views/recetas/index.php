@@ -6,7 +6,7 @@ require dirname(__DIR__) . '/layout/header.php';
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
     <div>
         <h2 class="mb-0 fw-bold"><i class="bi bi-journal-richtext text-primary me-2"></i>Recetas, Escandallos y Costos</h2>
-        <p class="text-muted mb-0">Costos base en USD con conversión instantánea a Bolívares (Tasa <?= htmlspecialchars($tasaFuente) ?>: Bs. <?= number_format($tasaValor, 2) ?>)</p>
+        <p class="text-muted mb-0">Costos base en USD con conversión instantánea a Bolívares (Tasa <span data-tasa-fuente><?= htmlspecialchars($tasaFuente) ?></span>: Bs. <span data-tasa-valor><?= number_format($tasaValor, 2) ?></span>)</p>
     </div>
     <a href="<?= $baseUrl ?>/recetas/crear" class="btn btn-primary">
         <i class="bi bi-plus-circle me-1"></i> Nueva Receta / Sub-receta
@@ -52,7 +52,12 @@ require dirname(__DIR__) . '/layout/header.php';
                     <div class="bg-light rounded p-2 mb-3 small">
                         <div class="d-flex justify-content-between">
                             <span>Costo MP + CIF:</span>
-                            <strong class="text-danger">$<?= number_format((float) $r['costo_total_usd'], 2) ?></strong>
+                            <span>
+                                <strong class="text-danger">$<?= number_format((float) $r['costo_total_usd'], 2) ?></strong>
+                                <span class="text-muted ms-1" data-usd="<?= number_format((float) $r['costo_total_usd'], 2, '.', '') ?>">
+                                    Bs. <?= number_format((float) $r['costo_total_bs'], 2, ',', '.') ?>
+                                </span>
+                            </span>
                         </div>
                         <?php if (empty($r['es_subreceta'])): ?>
                             <hr class="my-1">

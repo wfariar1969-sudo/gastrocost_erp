@@ -107,6 +107,7 @@ try {
         case $uri === '/recetas/ficha' && $method === 'GET':
             $recetaModel    = new RecetaModel();
             $storageService = new StorageService();
+            $tasaActiva     = $recetaModel->obtenerTasaActiva();
             $ficha          = $recetaModel->obtenerFichaTecnica((int) ($_GET['id'] ?? 0));
             if (!$ficha) {
                 http_response_code(404);
@@ -125,7 +126,8 @@ try {
 
         case $uri === '/tasa/actualizar' && $method === 'POST':
             $recetaModel = new RecetaModel();
-            $recetaModel->actualizarTasaCambio((float) $_POST['valor_bs'], trim((string) ($_POST['fuente'] ?? 'BCV')));
+            $valorBsRaw  = str_replace(',', '.', (string) ($_POST['valor_bs'] ?? '0'));
+            $recetaModel->actualizarTasaCambio((float) $valorBsRaw, trim((string) ($_POST['fuente'] ?? 'BCV')));
             $referer = trim((string) ($_SERVER['HTTP_REFERER'] ?? ''));
             $destino = ($referer !== '' && !str_contains($referer, '/tasa/actualizar'))
                 ? $referer

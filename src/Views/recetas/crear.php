@@ -89,24 +89,39 @@ require dirname(__DIR__) . '/layout/header.php';
                 <p class="text-muted small">El cálculo final exacto (con mermas y sub-recetas) se ejecutará en PostgreSQL al guardar.</p>
                 <div class="d-flex justify-content-between mb-2">
                     <span>Costo Estimado Materia Prima:</span>
-                    <strong id="simMpUsd">$0.00</strong>
+                    <span>
+                        <strong id="simMpUsd">$0.00</strong>
+                        <small class="text-muted ms-1" id="simMpBs" data-usd="0">Bs. 0,00</small>
+                    </span>
                 </div>
                 <div class="d-flex justify-content-between mb-2">
                     <span>Costos Indirectos (CIF):</span>
-                    <strong id="simCifUsd">$0.00</strong>
+                    <span>
+                        <strong id="simCifUsd">$0.00</strong>
+                        <small class="text-muted ms-1" id="simCifBs" data-usd="0">Bs. 0,00</small>
+                    </span>
                 </div>
                 <div class="d-flex justify-content-between mb-3 fs-5 border-top pt-2">
                     <span>Costo Total Receta:</span>
-                    <strong class="text-danger" id="simTotalUsd">$0.00</strong>
+                    <span>
+                        <strong class="text-danger" id="simTotalUsd">$0.00</strong>
+                        <small class="text-muted fs-6 ms-1" id="simTotalBs" data-usd="0">Bs. 0,00</small>
+                    </span>
                 </div>
                 <div class="bg-light p-3 rounded mb-3">
                     <div class="d-flex justify-content-between mb-1">
                         <span>PVP Sugerido / Kilo:</span>
-                        <strong class="text-success" id="simPvpKg">$0.00</strong>
+                        <span>
+                            <strong class="text-success" id="simPvpKg">$0.00</strong>
+                            <small class="text-muted ms-1" id="simPvpKgBs" data-usd="0">Bs. 0,00</small>
+                        </span>
                     </div>
                     <div class="d-flex justify-content-between">
                         <span>PVP Sugerido / Porción:</span>
-                        <strong class="text-primary" id="simPvpPorc">$0.00</strong>
+                        <span>
+                            <strong class="text-primary" id="simPvpPorc">$0.00</strong>
+                            <small class="text-muted ms-1" id="simPvpPorcBs" data-usd="0">Bs. 0,00</small>
+                        </span>
                     </div>
                 </div>
                 <button type="submit" class="btn btn-primary w-100 btn-lg">
@@ -197,6 +212,16 @@ function recalcularSimulador() {
     document.getElementById('simTotalUsd').textContent = '$' + total.toFixed(2);
     document.getElementById('simPvpKg').textContent = '$' + pvpKg.toFixed(2);
     document.getElementById('simPvpPorc').textContent = '$' + pvpPorc.toFixed(2);
+
+    document.getElementById('simMpBs').setAttribute('data-usd', costoMp.toFixed(2));
+    document.getElementById('simCifBs').setAttribute('data-usd', cif.toFixed(2));
+    document.getElementById('simTotalBs').setAttribute('data-usd', total.toFixed(2));
+    document.getElementById('simPvpKgBs').setAttribute('data-usd', pvpKg.toFixed(2));
+    document.getElementById('simPvpPorcBs').setAttribute('data-usd', pvpPorc.toFixed(2));
+
+    if (typeof window.recalcularPreciosBs === 'function') {
+        window.recalcularPreciosBs();
+    }
 }
 
 ['pesoKg', 'cantPorciones', 'pctCif', 'margenKg', 'margenPorc'].forEach(id => {

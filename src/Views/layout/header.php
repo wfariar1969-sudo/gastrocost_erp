@@ -65,7 +65,7 @@ $rutaActual = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
             <!-- Widget de Tasa de Cambio en vivo -->
             <form action="<?= $baseUrl ?>/tasa/actualizar" method="POST" class="d-flex align-items-center gap-2 bg-secondary bg-opacity-25 px-3 py-1 rounded">
                 <span class="text-light small fw-semibold"><i class="bi bi-currency-exchange text-warning"></i> Tasa:</span>
-                <input type="text" name="fuente" value="<?= htmlspecialchars($tasaFuente) ?>" class="form-control form-control-sm bg-dark text-white border-secondary" style="width: 72px;" title="Fuente (BCV, Paralelo, etc.)">
+                <input type="text" name="fuente" id="inputFuenteTasa" value="<?= htmlspecialchars($tasaFuente) ?>" class="form-control form-control-sm bg-dark text-white border-secondary" style="width: 72px;" title="Fuente (BCV, Paralelo, etc.)">
                 <div class="input-group input-group-sm" style="width: 145px;">
                     <span class="input-group-text bg-dark text-warning border-secondary">Bs.</span>
                     <input type="number" step="0.01" min="0.01" name="valor_bs" id="inputTasaGlobal"
