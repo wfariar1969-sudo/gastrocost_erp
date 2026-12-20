@@ -156,7 +156,8 @@ final class StorageService
         $response = curl_exec($ch);
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $curlErr  = curl_error($ch);
-        curl_close($ch);
+        // En PHP 8.0+ CurlHandle se libera automáticamente; curl_close() está obsoleta desde PHP 8.5
+        unset($ch);
 
         if ($curlErr !== '' || $httpCode >= 400) {
             throw new RuntimeException("Error subiendo a Supabase ({$httpCode}): {$response} {$curlErr}");
