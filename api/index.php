@@ -20,17 +20,26 @@ if (file_exists(dirname(__DIR__) . '/.env')) {
 $uri    = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
-// Normalizar subcarpeta local vs raíz en Vercel
-$scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
-if ($scriptDir === '/api') {
-    $scriptDir = '';
-} elseif ($scriptDir !== '' && $scriptDir !== '/' && str_starts_with($uri, $scriptDir)) {
-    $uri = substr($uri, strlen($scriptDir)) ?: '/';
+// Normalizar subcarpeta local vs raíz en Vercel (en Vercel siempre corre en '/')
+$isVercel   = !empty($_ENV['VERCEL']) || !empty($_SERVER['VERCEL']) || getenv('VERCEL') !== false;
+$scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+$scriptDir  = '';
+
+if (!$isVercel && str_ends_with($scriptName, '.php')) {
+    $scriptDir = rtrim(dirname($scriptName), '/');
+    if ($scriptDir === '/api') {
+        $scriptDir = '';
+    } elseif ($scriptDir !== '' && $scriptDir !== '/' && str_starts_with($uri, $scriptDir)) {
+        $uri = substr($uri, strlen($scriptDir)) ?: '/';
+    }
 }
 
-// Quitar prefijo /index.php si el servidor lo incluye en REQUEST_URI
-if (str_starts_with($uri, '/index.php')) {
-    $uri = substr($uri, strlen('/index.php')) ?: '/';
+// Quitar prefijo /api/index.php o /index.php si el servidor lo incluye en REQUEST_URI
+foreach (['/api/index.php', '/index.php'] as $prefix) {
+    if (str_starts_with($uri, $prefix)) {
+        $uri = substr($uri, strlen($prefix)) ?: '/';
+        break;
+    }
 }
 
 // Normalizar barra final (excepto en la raíz '/')
